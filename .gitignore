@@ -22,3 +22,7 @@ __pycache__/
 .idea/
 .DS_Store
 ledger.json
+check.py
+r1.jsonl
+r2.jsonl
+stop-*.jsonl
