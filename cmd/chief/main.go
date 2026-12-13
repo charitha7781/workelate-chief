@@ -1,7 +1,7 @@
-﻿package main
+package main
 
 import "fmt"
 
 func main() {
-    fmt.Println("chief: not implemented yet")
+	fmt.Println("chief: not implemented yet")
 }
