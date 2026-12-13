@@ -77,6 +77,7 @@ type Next struct {
 type Engine struct {
 	s       *loader.Store
 	byEmail map[string]loader.Staff // key: org + email
+	Ledger  map[string]bool         // reminder keys already proposed; nil turns the guard off
 }
 
 func New(s *loader.Store, staff []loader.Staff) *Engine {
@@ -322,6 +323,15 @@ func (e *Engine) Answer(q loader.Question, clock time.Time) Row {
 			nx.Reminder = "keep"
 		default:
 			nx.Reminder = "replace"
+		}
+		// Replay guard: a reminder already proposed for this owner and time is kept, not repeated.
+		key := task.ID + "|" + owner + "|" + text
+		if e.Ledger != nil && nx.Reminder != "keep" {
+			if e.Ledger[key] {
+				nx.Reminder = "keep"
+			} else {
+				e.Ledger[key] = true
+			}
 		}
 	}
 	row.Next = nx
