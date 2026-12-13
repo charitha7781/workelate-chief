@@ -1,1 +1,23 @@
+# Input data is supplied separately; never commit it
+data/
+checks.jsonl
+
+# Generated output
+pilot.jsonl
+rollout.jsonl
+out/
+
+# Go build artefacts
+/chief
+/chief.exe
 *.exe
+*.test
+*.out
+
+# Python bytecode
+__pycache__/
+
+# Editor
+.vscode/
+.idea/
+.DS_Store
